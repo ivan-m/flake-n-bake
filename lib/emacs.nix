@@ -50,6 +50,8 @@ let
   homeEmacsToolingPackages = with pkgs; [
     claude-agent-acp
     claude-code # dependency of claude-agent-acp, but listing explicitly for allowUnfreePredicate
+
+    codex-acp
   ];
 
   # Accept null/empty paths safely.
