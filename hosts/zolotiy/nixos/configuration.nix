@@ -571,6 +571,17 @@
   # Set your time zone.
   time.timeZone = "Asia/Singapore";
 
+  nix = {
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 30d";
+    };
+
+    optimise = {
+      automatic = true;
+    };
+  };
+
   nixpkgs = {
     config = {
       # Bring in whatever packages we need for hardware support, even if they are unfree.
