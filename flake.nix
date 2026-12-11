@@ -171,23 +171,6 @@
             modules = [
               sharedNixSettings
               ./hosts/${config-variables.hostId}/nixos/configuration.nix
-
-              # Remove once nixos-unstable includes NixOS/nixpkgs#596254.
-              ({
-                nixpkgs.overlays = [
-                  (_final: prev: {
-                    brscan4 =
-                      if prev.brscan4 ? saneBackendNames then
-                        prev.brscan4
-                      else
-                        prev.brscan4.overrideAttrs (old: {
-                          passthru = (old.passthru or { }) // {
-                            saneBackendNames = [ "brother4" ];
-                          };
-                        });
-                  })
-                ];
-              })
             ];
           };
 
